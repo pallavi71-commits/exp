@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="save(event)">
+<input id="name" placeholder="Name"><br><br>
+<input id="email" placeholder="Email"><br><br>
+<input id="age" type="number" placeholder="Age"><br><br>
+<button>Submit</button>
+</form>
+
+<script>
+function save(e) {
+ e.preventDefault();
+
+ let n = document.getElementById("name").value;
+ let m = document.getElementById("email").value;
+ let a = document.getElementById("age").value;
+
+ if(n=="" || m=="" || a=="") {
+  alert("Fill all fields");
+ }
+ else {
+  localStorage.setItem("name",n);
+  alert("Registration Successful");
+ }
+}
+</script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Digital Clock</h2>
+<h1 id="clock"></h1>
+<h3 id="date"></h3>
+
+<script>
+function showTime() {
+ let d = new Date();
+
+ document.getElementById("clock").innerHTML =
+ d.toLocaleTimeString();
+
+ document.getElementById("date").innerHTML =
+ d.toLocaleDateString();
+}
+
+setInterval(showTime,1000);
+showTime();
+</script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Employee Search</h2>
+
+<input id="search" placeholder="Search employee">
+
+<div id="result"></div>
+
+<script>
+let employees = ["Amit","Rahul","Vansh","Priya"];
+
+function searchData() {
+ let s = document.getElementById("search").value.toLowerCase();
+
+ let data = employees.filter(x =>
+  x.toLowerCase().includes(s)
+ );
+
+ document.getElementById("result").innerHTML =
+ data.join("<br>");
+}
+
+document.getElementById("search").onkeyup = searchData;
+
+searchData();
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="bootstrap.min.css">
+</head>
+
+<body>
+
+<div class="container">
+<h2 class="text-center">Product Catalog</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card p-3">
+<h3>Mobile</h3>
+<p>Price: 15000</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h3>Laptop</h3>
+<p>Price: 50000</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h3>Tablet</h3>
+<p>Price: 20000</p>
+</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="bootstrap.min.css">
+</head>
+
+<body>
+
+<div class="container text-center mt-5">
+
+<div class="card p-4 mx-auto" style="width:300px">
+
+<h2>My Profile</h2>
+
+<img src="photo.jpg" class="card-img-top">
+
+<h3>Vansh Vora</h3>
+<p>Computer Engineering Student</p>
+
+<a href="profile.html" class="btn btn-primary">
+View Profile
+</a>
+
+</div>
+</div>
+
+</body>
+</html>
+
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f4f8;
+  text-align: center;
+  padding: 20px;
+}
+
+h1, h2 {
+  color: darkblue;
+}
+
+input {
+  padding: 10px;
+  margin: 8px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+button {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: darkblue;
+}
+
+canvas {
+  max-width: 600px;
+  margin: auto;
+}
+</style>
+
+
+<style>
+body {
+  background: #f0f4f8;
+  font-family: Arial;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #ccc;
+  margin: 15px;
+}
+
+h2 {
+  color: darkblue;
+}
+</style>
+
+
+import React from "react";
+
+function App() {
+  return (
+    <div>
+      <h1>Hello World!</h1>
+      <p>Welcome to React</p>
+    </div>
+  );
+}
+
+export default App;
+
+
+import React, {useState} from "react";
+
+function App() {
+ const [task,setTask] = useState("");
+ const [tasks,setTasks] = useState([]);
+
+ function addTask() {
+  setTasks([...tasks,task]);
+  setTask("");
+ }
+
+ function deleteTask(i) {
+  setTasks(tasks.filter((t,index)=>index!==i));
+ }
+
+ return (
+  <div>
+   <h2>To Do List</h2>
+
+   <input value={task}
+    onChange={e=>setTask(e.target.value)}/>
+
+   <button onClick={addTask}>Add</button>
+
+   {tasks.map((t,i)=>(
+    <p key={i}>
+     {t}
+     <button onClick={()=>deleteTask(i)}>Delete</button>
+    </p>
+   ))}
+  </div>
+ );
+}
+
+export default App;
+
+
+body {
+ background: #eee;
+ font-family: Arial;
+ text-align: center;
+}
+
+.container {
+ margin: 50px auto;
+}
+
+input, button {
+ padding: 10px;
+ margin: 5px;
+}
+
+button {
+ background: blue;
+ color: white;
+ border: none;
+ border-radius: 5px;
+}
+
+p {
+ background: white;
+ padding: 10px;
+}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<script src="chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<h2>Student Marks Chart</h2>
+
+<canvas id="myChart"></canvas>
+
+<script>
+new Chart(document.getElementById("myChart"), {
+ type: "bar",
+
+ data: {
+  labels: ["Amit","Rahul","Vansh"],
+  datasets: [{
+   label: "Marks",
+   data: [80,70,90],
+   backgroundColor: "blue"
+  }]
+ },
+
+ options: {
+  responsive: true
+ }
+});
+</script>
+
+</body>
+</html>
+
+
+
+linkedlist
+<!DOCTYPE html>
+<html>
+<head>
+<title>Linked List To Do</title>
+
+<style>
+body {
+ text-align: center;
+ font-family: Arial;
+ background: #eee;
+}
+
+input, button {
+ padding: 10px;
+ margin: 5px;
+}
+
+button {
+ background: blue;
+ color: white;
+ border: none;
+}
+
+li {
+ margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Linked List To Do</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+
+// Node
+class Node {
+ constructor(data) {
+  this.data = data;
+  this.next = null;
+  this.completed = false;
+ }
+}
+
+// Linked List
+class LinkedList {
+ constructor() {
+  this.head = null;
+ }
+
+ add(data) {
+  let n = new Node(data);
+
+  if(this.head == null) {
+   this.head = n;
+  }
+  else {
+   let temp = this.head;
+   while(temp.next != null) {
+    temp = temp.next;
+   }
+   temp.next = n;
+  }
+ }
+
+ display() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  let temp = this.head;
+
+  while(temp != null) {
+   let li = document.createElement("li");
+   li.innerHTML = temp.data;
+
+   if(temp.completed) {
+    li.style.textDecoration = "line-through";
+   }
+
+   li.onclick = () => {
+    temp.completed = !temp.completed;
+    this.display();
+   };
+
+   let btn = document.createElement("button");
+   btn.innerHTML = "Delete";
+
+   btn.onclick = (e) => {
+    e.stopPropagation();
+    if(temp.completed) {
+     this.delete(temp.data);
+    }
+    else {
+     alert("Complete task first");
+    }
+   };
+
+   li.appendChild(btn);
+   list.appendChild(li);
+
+   temp = temp.next;
+  }
+ }
+
+ delete(data) {
+  if(this.head == null) return;
+
+  if(this.head.data == data) {
+   this.head = this.head.next;
+  }
+  else {
+   let temp = this.head;
+
+   while(temp.next != null && temp.next.data != data) {
+    temp = temp.next;
+   }
+
+   if(temp.next != null) {
+    temp.next = temp.next.next;
+   }
+  }
+
+  this.display();
+ }
+}
+
+let tasks = new LinkedList();
+
+function addTask() {
+ let t = document.getElementById("task").value;
+
+ if(t == "") {
+  alert("Enter task");
+  return;
+ }
+
+ tasks.add(t);
+ tasks.display();
+
+ document.getElementById("task").value = "";
+}
+</script>
+
+</body>
+</html>
+
+
+DOM
+<!DOCTYPE html>
+<html>
+<head>
+<title>To Do List</title>
+
+<style>
+body {
+ text-align: center;
+ font-family: Arial;
+ background: #eee;
+}
+
+input, button {
+ padding: 10px;
+ margin: 5px;
+}
+
+button {
+ background: blue;
+ color: white;
+ border: none;
+}
+
+li {
+ margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>To Do List</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addTask() {
+ let task = document.getElementById("task").value;
+
+ if(task == "") {
+  alert("Enter task");
+  return;
+ }
+
+ let li = document.createElement("li");
+ li.innerHTML = task;
+
+ li.onclick = function() {
+  li.style.textDecoration = "line-through";
+ };
+
+ let btn = document.createElement("button");
+ btn.innerHTML = "Delete";
+
+ btn.onclick = function(e) {
+  e.stopPropagation();
+  li.remove();
+ };
+
+ li.appendChild(btn);
+ document.getElementById("list").appendChild(li);
+
+ document.getElementById("task").value = "";
+}
+</script>
+
+</body>
+</html>
+
+
+radio
+<!DOCTYPE html>
+<html>
+<head>
+<title>MCQ Quiz</title>
+
+<style>
+body {
+ font-family: Arial;
+ text-align: center;
+ background: #eee;
+}
+
+.box {
+ background: white;
+ padding: 20px;
+ margin: 30px;
+}
+
+button {
+ background: blue;
+ color: white;
+ padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>MCQ Quiz</h2>
+
+<p>1. What is HTML?</p>
+
+<input type="radio" name="q1" value="A">
+A. Programming Language<br>
+
+<input type="radio" name="q1" value="B">
+B. Markup Language<br>
+
+<input type="radio" name="q1" value="C">
+C. Database<br>
+
+<br>
+<button onclick="check()">Submit</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+function check() {
+ let ans = document.querySelector(
+  'input[name="q1"]:checked'
+ );
+
+ if(ans == null) {
+  alert("Select an answer");
+ }
+ else if(ans.value == "B") {
+  document.getElementById("result").innerHTML =
+  "Correct Answer!";
+ }
+ else {
+  document.getElementById("result").innerHTML =
+  "Wrong Answer!";
+ }
+}
+</script>
+
+</body>
+</html>
+
+
+input
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Input</title>
+<style>
+body {
+ text-align: center;
+ font-family: Arial;
+ background: #eee;
+}
+input, button {
+ padding: 10px;
+ margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Product Sales</h2>
+
+<input id="name" placeholder="Product Name">
+<input id="sales" type="number" placeholder="Sales">
+
+<button onclick="add()">Add Product</button>
+
+<p id="result"></p>
+
+<script>
+let products = [];
+
+function add() {
+ let n = document.getElementById("name").value;
+ let s = document.getElementById("sales").value;
+
+ if(n == "" || s == "") {
+  alert("Enter all details");
+  return;
+ }
+
+ products.push({name:n, sales:s});
+
+ document.getElementById("result").innerHTML +=
+ "<p>" + n + " - " + s + "</p>";
+
+ document.getElementById("name").value = "";
+ document.getElementById("sales").value = "";
+}
+</script>
+
+</body>
+</html>
+
+
+chart
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sales Chart</title>
+<script src="chart.umd.min.js"></script>
+
+<style>
+body {
+ text-align: center;
+ font-family: Arial;
+ background: #eee;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Product Sales Chart</h2>
+
+<canvas id="myChart"></canvas>
+
+<script>
+let names = ["Mobile","Laptop","Tablet"];
+let sales = [50,80,40];
+
+new Chart(document.getElementById("myChart"), {
+ type: "bar",
+
+ data: {
+  labels: names,
+  datasets: [{
+   label: "Sales",
+   data: sales,
+   backgroundColor: "blue"
+  }]
+ },
+
+ options: {
+  responsive: true
+ }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
