@@ -743,6 +743,94 @@ new Chart(document.getElementById("myChart"), {
 
 
 
+<!DOCTYPE html>
+<html>
+<head>
+<title>SaTaMa News</title>
+<style>
+body {
+    font-family: Arial;
+    background: #eee;
+    padding: 20px;
+}
+.news {
+    background: white;
+    padding: 15px;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>SaTaMa News</h2>
+
+<select id="category">
+    <option value="general">General</option>
+    <option value="business">Business</option>
+    <option value="sports">Sports</option>
+    <option value="technology">Technology</option>
+    <option value="health">Health</option>
+    <option value="science">Science</option>
+    <option value="entertainment">Entertainment</option>
+</select>
+
+<button onclick="getNews()">Get News</button>
+
+<div id="result"></div>
+
+<script>
+
+async function getNews() {
+
+    let category = document.getElementById("category").value;
+
+    let apiKey = "YOUR_API_KEY";
+
+    let url = `https://newsapi.org/v2/top-headlines?country=us&category=${category}&apiKey=${apiKey}`;
+
+    document.getElementById("result").innerHTML = "Loading...";
+
+    try {
+        let response = await fetch(url);
+        let data = await response.json();
+
+        let output = "";
+
+        data.articles.forEach(article => {
+            output += `
+            <div class="news">
+                <h3>${article.title}</h3>
+                <p>${article.source.name}</p>
+                <p>${article.description || ""}</p>
+            </div>`;
+        });
+
+        document.getElementById("result").innerHTML = output;
+
+    } catch(error) {
+        document.getElementById("result").innerHTML = "Error loading news";
+    }
+}
+
+</script>
+</body>
+</html>
+
+
+
+Use Node.js and Vite. In a terminal:
+
+1. Check Node is installed: node -v. If not, install it from nodejs.org.
+2. Create the project: npm create vite@latest my-app -- --template react
+3. Go into it and install: cd my-app then npm install
+4. Start it: npm run dev
+5. Open the link it prints (usually http://localhost:5173).
+6. Replace everything in src/App.jsx with the App.js code from the PDF (Exp 7B or 8), then save. The page updates by itself.
+
+
+
+
 
 
 
